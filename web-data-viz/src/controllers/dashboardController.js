@@ -16,7 +16,8 @@ function buscarDados(req,res){
         console.log('O que o model retorna ====>', resultadoQuery)
         res.status(200).json({
             totalUsuarios: resultadoQuery[0][0].totalUsers, // Cada instrução SQL retorna um array de resultados que ficam dentro de um array
-            estiloMaisPopular: resultadoQuery[1][0].estiloArte,
+            estiloMaisPopular:  resultadoQuery[1].length > 0 ? resultadoQuery[1][0].estiloArte : '-',
+// Caso ninguém ainda tenha feito um quiz retorna um array vazio, e resultadoQuery acessaria um valor que não existe dando undefined
             totalUsuariosEstilos: [
                 resultadoQuery[2][0], 
                 resultadoQuery[2][1], 
@@ -24,7 +25,9 @@ function buscarDados(req,res){
                 resultadoQuery[2][3],
                 resultadoQuery[2][4] 
             ],
-            estiloDoUsuario: resultadoQuery[3][0].estiloUsuario
+            estiloDoUsuario: resultadoQuery[3].length > 0 ? resultadoQuery[3][0].estiloUsuario : '-'
+// Caso o usuário ainda não tivesse feito o quiz retorna um array vazio que daria erro, dessa forma retorna um - para o front
+
         })
     })
     .catch( function (erro) {

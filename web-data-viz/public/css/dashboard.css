@@ -27,11 +27,12 @@ main{
     letter-spacing: 1px;
     color: var(--cor-fonte);
 }
+
 .menu-lateral{
     background-color: rgb(255, 255, 255);
     width: 40vh;
     height: 100vh;
-    padding: 40px 20px;
+    padding: 40px 20px 15px 20px;
     box-shadow: 4px 1px 7px -3px #9c9c9c;
     display: flex;
     flex-direction: column;
