@@ -32,10 +32,10 @@
                     
                     
                     <label for="email">Email</label>
-                    <input type="text" name="email" id="email">
+                    <input type="text" name="email" id="email" value="thiagoyashimura03@gmail.com">
 
                     <label for="senha">Senha</label>
-                    <input type="text" name="senha" id="senha">
+                    <input type="password" name="senha" id="senha" value="123456">
                     
                     <div class="mensagem">
                     <i class="fa-regular fa-circle-check"></i>
@@ -95,7 +95,7 @@
                         sessionStorage.ID_USUARIO = json.id
                     })
                     setTimeout(function () {
-                        window.location = "./dashboard/dashboard.html";
+                        window.location = "./dashboard/quiz.html";
                     }, 2500);
                 }else{
                     console.log(response)

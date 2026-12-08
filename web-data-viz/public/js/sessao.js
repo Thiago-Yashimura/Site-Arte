@@ -7,7 +7,7 @@ function validarSessao() {
     var b_usuario2 = document.getElementById("b_usuario2");
 
     if (email != null && nome != null) {
-        b_usuario.innerHTML = nome;
+        b_usuario.innerHTML = `<b>${nome}`;
         b_usuario2.innerHTML = nome;
     } else {
         window.location = "../login.html";

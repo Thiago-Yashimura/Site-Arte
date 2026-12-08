@@ -96,7 +96,7 @@ i{
 .grafico{
     border: 1px solid rgba(0, 0, 0, 0.13);
     border-radius: 10px;
-    padding: 1.5rem;
+    padding: 1.5rem 1.5rem 2.5rem 1.5rem;
     margin-top: 20px;
     height: 60vh;
 }
@@ -118,7 +118,7 @@ i{
     color: rgb(124, 124, 124);
 }
 .kpi-card p{
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight: 600;
     color: var(--cor-fonte);
     margin-top: 10px;
@@ -126,4 +126,5 @@ i{
 }
 #dashboard-estilos{
     padding: 1rem;
+    margin-top: 10px;
 }

@@ -36,20 +36,19 @@
                     <input type="text" name="email" id="email">
 
                     <label for="senha">Senha</label>
-                    <input type="text" name="senha" id="senha">
+                    <input type="password" name="senha" id="senha">
 
                     <label for="senha">Confirmar Senha</label>
-                    <input type="text" name="senha" id="confirmarSenha">
+                    <input type="password" name="senha" id="confirmarSenha">
 
+                    <div class="msg-erro"></div>
                     <div class="mensagem">
                         <i class="fa-regular fa-circle-check"></i>
-                        <span>Usuário logado com sucesso</span> 
+                        <span>Usuário cadastrado com sucesso</span> 
                     </div>
 
                     <button class="btn" onclick="cadastrar()">Cadastrar</button>
                     
-                    
-
                     </div>
                 </section>
             </main>
@@ -59,6 +58,7 @@
 
     <script>
         let msg = document.querySelector('.mensagem')
+        let mensagemErro = document.querySelector('.msg-erro')
         function cadastrar(){
             let nomeUser = nome.value
             let emailUser = email.value
@@ -67,23 +67,34 @@
 
             let temArroba = false
             let temPontoCom = emailUser.endsWith('.com')
-            console.log(nomeUser,emailUser,senhaUser)
-            // Validação de campos vazios
-            if(nomeUser == '' || emailUser == '' || senhaUser == '' || confirmarSehna == ''){
-                alert('Preencha todos os campos')
-            }
-            // Senha não é igual
-            if(senhaUser != confirmarSehna){
-                alert('As senhas não são iguais')
-            }
+
             // Percorre o email para verificar se o email possui @
             for (let i = 0; i < emailUser.length; i++) {
                 if (emailUser[i] == '@') {
                     temArroba = true;
                 }
             }
-           
-            fetch("/usuarios/cadastrar", {
+            
+            // Validação de campos vazios
+            if(nomeUser == '' || emailUser == '' || senhaUser == '' || confirmarSehna == ''){
+                mensagemErro.style.display = 'block'
+                mensagemErro.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Preencha todos os campos para criar uma conta`
+            }
+            else if( !temArroba || !temPontoCom ){
+                mensagemErro.style.display = 'block'
+                mensagemErro.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Email não possui um formato válido`
+            }
+            // Senha não é igual
+            else if(senhaUser != confirmarSehna){
+                mensagemErro.style.display = 'block'
+                mensagemErro.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> As senhas precisam ser iguais`
+            }
+            else if(senhaUser.length < 6){
+                mensagemErro.style.display = 'block'
+                mensagemErro.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> A senha precisa ter no mínimo 6 caracteres`
+            }
+            else{
+               fetch("/usuarios/cadastrar", {
                 method: "POST",
                 headers: { "Content-type":"application/json" },
                 body: JSON.stringify(
@@ -93,19 +104,23 @@
                         senhaServer: senhaUser
                     }
                 )
-            }).then( resposta => {
-                if(resposta.ok){
-                    setTimeout(() => msg.style.display = 'block', 1500)
-                    setTimeout(function () {
-                        window.location = "./login.html";
-                    }, 2500);
-                }
-                return resposta.json()
+                }).then( resposta => {
+                    if(resposta.ok){
+                        mensagemErro.style.display = 'none'
+                        setTimeout(() => msg.style.display = 'block', 1500)
+                        setTimeout(function () {
+                            window.location = "./login.html";
+                        }, 2500);
+                        }
+                        return resposta.json()
+                    }
+                )
+                    .then( res => {
+                        console.log(res)
+                })
+                    .catch( erro => console.error(erro))        
+                } 
             }
-        )
-            .then( res => {
-                console.log(res)
-        })
-            .catch( erro => console.error(erro))        
-        }
+           
+            
     </script>

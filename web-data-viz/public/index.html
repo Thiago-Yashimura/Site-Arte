@@ -19,16 +19,16 @@
                 <i class="fa-solid fa-square-pen"></i>
                 drawing.</div>
         <ul>
-            <li><a>Home</a></li>  
-            <li><a>Fundamentos</a></li>  
-            <li><a>Sobre mim</a></li>   
+            <li><a href="#home" style="text-decoration: none; color: rgb(12,12,12);">Home</a></li>  
+            <li><a href="#fundamentals" style="text-decoration: none; color: rgb(12,12,12);">Fundamentos</a></li>  
+            <li><a href="#sobre-mim" style="text-decoration: none; color: rgb(12,12,12);">Sobre mim</a></li>   
             <li><a>|</a></li> 
             <button class="btn-simples"><a href="./login.html" style="color: rgb(12,12,12);">Entrar</a></button>
             <button class="btn"><a href="./cadastro.html" style="text-decoration: none;color: white;">Cadastre-se</a></button>
         </ul> 
         </nav>
 
-        <section class="background">
+        <section class="background" id="home">
             <div class="background-content">
                 <span class="badge">Entenda os fundamentos do desenho</span>
                 <h1 class="title-background">
@@ -36,13 +36,16 @@
                 </h1>
                 <p>Aprenda os fundamentos, no seu tempo, e descubra que desenhar não é dom: é algo que qualquer um consegue aprender.</p>
                 <button class="more-button">
-                    Conheça mais sobre desenho
+                    <a href="#fundamentals" style="text-decoration: none; color: white;">
+                        Conheça mais sobre desenho
+                    </a>
+                    
                     <i class="fa-solid fa-pencil"></i>
                 </button>
             </div>
         </section>
         
-        <section class="fundamentos">
+        <section class="fundamentos" id="fundamentals">
             <span>Por onde começar?</span>
             <h1 class="fundamentos-title">Fundamentos do Desenho</h1>
             
@@ -60,7 +63,7 @@
                 <div class="card-fundamento">
                     <div style="display: flex; justify-content: space-between;align-items: center;">
                         <i class="fa-solid fa-shapes fa-xl"></i> 
-                        <span>01</span>  
+                        <span>02</span>  
                     </div>
                     
                     <h2>Forma</h2>
@@ -68,13 +71,21 @@
                 </div>
 
                 <div class="card-fundamento">
-                    <i class="fa-solid fa-lightbulb fa-xl"></i>
+                    <div style="display: flex; justify-content: space-between;align-items: center;">
+                        <i class="fa-solid fa-lightbulb fa-xl"></i> 
+                        <span>03</span>  
+                    </div>
+                    
                     <h2>Luz e Sombra</h2>
                     <p>Perceba de onde vem a luz e como ela revela o volume.</p>
                 </div>
 
                 <div class="card-fundamento">
-                    <i class="fa-solid fa-cubes fa-xl"></i>
+                    <div style="display: flex; justify-content: space-between;align-items: center;">
+                        <i class="fa-solid fa-cubes fa-xl"></i> 
+                        <span>04</span>  
+                    </div>
+                    
 
                     <h2>Perspectiva</h2>
                     <p>Entenda como as formas ocupam o espaço e ganham profundidade.</p>
@@ -85,20 +96,21 @@
         <section class="meus-desenhos">
 
             <h1>Meus desenhos</h1>
+            <p>Estudos e esboços</p>
             <div class="carrossel">
             <button class="voltar btn-carrosel"> <i class="fa-solid fa-angle-left"></i> </button>
                     <ul class="carrossel-imgs">
-                        <li class="img selecionado"><img src="./assets/imgs/photo-1569091791842-7cfb64e04797.avif" alt="draw1"></li>
-                        <li class="img"><img src="./assets/imgs/premium_photo-1664197369827-378ba152d1af.avif" alt="draw2"></li>
-                        <li class="img"><img src="./assets/imgs/photo-1569091791842-7cfb64e04797.avif" alt="draw3"></li>
-                        <li class="img"><img src="./assets/imgs/a08b53731da4ea5f3017eab21f83b16e.jpg" alt="draw3"></li>
+                        <li class="img selecionado"><img src="./assets/imgs/desenho1.png" alt="draw1"></li>
+                        <li class="img"><img src="./assets/imgs/desenho2.png" alt="draw2"></li>
+                        <li class="img"><img src="./assets/imgs/desenho3.png" alt="draw3"></li>
+                        <li class="img"><img src="./assets/imgs/desenho4.png" alt="draw3"></li>
                     </ul>
             <button class="avancar btn-carrosel" onclick=""> <i class="fa-solid fa-angle-right"></i> </button>
         </div>
-
+        <div class="detalhe"></div>
         </section>
 
-        <section class="importancia-desenho">
+        <section class="importancia-desenho" id="sobre-mim">
             
                 <div class="importancia-content">
                     
@@ -109,11 +121,14 @@
                     <p>
                         O desenho faz parte da minha vida desde criança. Eu copiava tudo o que assistia, fossem desenhos, filmes ou jogos, movido pelo sonho de que um dia seria capaz de criar meus próprios personagens.
                         <br>
-                        Com o tempo, o desenho se tornou muito mais do que um hobby: foi ele que me ensinou a aprender. Descobri que toda área, seja um hobby ou uma matéria, tem seus fundamentos, e que só evoluímos de verdade quando dominamos a base.
+                        Com o tempo, o desenho se tornou muito mais do que um hobby: foi ele que me ensinou a aprender. 
+                        <br>
+                        Descobri que toda área, seja um hobby ou uma matéria, tem seus fundamentos, e que só evoluímos de verdade quando dominamos a base.
                     </p>
                 </div>
                     
                 </div>
+                
         </section>
 
         <section class="como-comecar">
@@ -179,37 +194,36 @@
 
     let indice = 0;
 
-     function atualizarCarrossel() {
-    let total = desenhos.length;
-    let anterior = (indice - 1 + total) % total;
-    let proximo = (indice + 1) % total;
+    function atualizarCarrossel() {
+        let total = desenhos.length;
+        let anterior = (indice - 1 + total) % total;
+        let proximo = (indice + 1) % total;
 
-    desenhos.forEach(function (imagem) {
-        imagem.classList.remove("selecionado", "esquerda", "direita");
-    });
+        desenhos.forEach(function (imagem) {
+            imagem.classList.remove("selecionado", "esquerda", "direita");
+        });
 
-    desenhos[indice].classList.add("selecionado");
-    desenhos[anterior].classList.add("esquerda");
-    desenhos[proximo].classList.add("direita");
-}
-    
+        desenhos[indice].classList.add("selecionado");
+        desenhos[anterior].classList.add("esquerda");
+        desenhos[proximo].classList.add("direita");
+    }
+        
+        botaoAvancar.addEventListener("click", () => {
+            if (indice < desenhos.length - 1) {
+                indice++;
+            } else {
+                indice = 0;
+            }
+            atualizarCarrossel();
+        });
 
-    botaoAvancar.addEventListener("click", () => {
-        if (indice < desenhos.length - 1) {
-            indice++;
-        } else {
-            indice = 0;
-        }
-        atualizarCarrossel();
-    });
-
-    botaoVoltar.addEventListener("click", function () {
-        if (indice > 0) {
-            indice--;
-        } else {
-            indice = desenhos.length - 1;
-        }
-        atualizarCarrossel();
+        botaoVoltar.addEventListener("click", function () {
+            if (indice > 0) {
+                indice--;
+            } else {
+                indice = desenhos.length - 1;
+            }
+            atualizarCarrossel();
     });
 
    

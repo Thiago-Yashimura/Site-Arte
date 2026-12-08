@@ -40,11 +40,11 @@ main{
     justify-content: space-between;
 }
 .conteudo{
-    padding: 3rem 4rem 0rem 4rem;
+    padding: 2rem 4rem 0rem 4rem;
     flex: 1;
 }
 .conteudo p{
-    margin-bottom: 50px;
+    margin-bottom: 30px;
 }
 .profile{
     height: 110px;
@@ -113,9 +113,11 @@ i{
 }
 #jogo{
     border: 1px solid #bbbbbb;
-    padding: 2rem;
+    padding: 1rem;
     border-radius: 10px;
     width: 650px;
+    height: 80vh;
+    justify-content: space-around;
 }
 #botoes{
     margin-top: 1rem;
